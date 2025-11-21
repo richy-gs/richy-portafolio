@@ -1,4 +1,6 @@
 'use client';
+import { useState } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 import { type Education, type PersonalInfo } from '@/data/portfolio';
@@ -11,7 +13,18 @@ interface AboutProps {
 }
 
 export default function About({ personalInfo, education }: AboutProps) {
+  const [photoError, setPhotoError] = useState(false);
   const currentEducation = education?.[0];
+  const profilePhoto = personalInfo.photo ?? '';
+  const showInitials = photoError || !profilePhoto;
+  const initials =
+    personalInfo.name
+      ?.split(' ')
+      .map((word) => word[0])
+      .filter(Boolean)
+      .join('')
+      .slice(0, 2)
+      .toUpperCase() || 'JG';
 
   const paragraphs = [
     'I design and implement intelligent robotic systems that seamlessly blend embedded hardware, autonomy software, and cloud-native web platforms.',
@@ -35,8 +48,28 @@ export default function About({ personalInfo, education }: AboutProps) {
           className="flex flex-col items-center gap-5"
           variants={slideInLeft}
         >
-          <div className="flex h-64 w-64 items-center justify-center rounded-[36px] border border-white/10 bg-gradient-to-br from-brand/50 via-brand/20 to-transparent text-5xl font-semibold text-white">
-            JG
+          <div className="relative h-64 w-64 overflow-hidden rounded-[36px] border border-white/10 bg-gradient-to-br from-brand/50 via-brand/20 to-transparent">
+            {showInitials ? (
+              <div className="flex h-full w-full items-center justify-center text-5xl font-semibold text-white">
+                {initials}
+              </div>
+            ) : (
+              <>
+                <Image
+                  src={profilePhoto}
+                  alt={`${personalInfo.name} portrait`}
+                  fill
+                  sizes="256px"
+                  className="object-cover"
+                  priority
+                  onError={() => setPhotoError(true)}
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand/20 via-transparent to-transparent"
+                  aria-hidden="true"
+                />
+              </>
+            )}
           </div>
           <div className="text-center">
             <p className="text-2xl font-semibold">{personalInfo.name}</p>
