@@ -13,12 +13,13 @@ interface ProjectsProps {
 }
 
 export default function Projects({ projects }: ProjectsProps) {
-  const categories = useMemo(
-    () => ['All', ...Array.from(new Set(projects.map((project) => project.category)))],
-    [projects]
-  );
+    // const categories = useMemo(
+    //   () => ['All', ...Array.from(new Set(projects.map((project) => project.category)))],
+    //   [projects]
+    // );
 
-  const [activeCategory, setActiveCategory] = useState('All');
+  // const [activeCategory, setActiveCategory] = useState('All');
+  const [activeCategory] = useState('All');
   const [sortNewest, setSortNewest] = useState(true);
 
   const filteredProjects = useMemo(() => {
@@ -27,11 +28,11 @@ export default function Projects({ projects }: ProjectsProps) {
         ? projects
         : projects.filter((project) => project.category === activeCategory);
 
-    const sorted = [...subset].sort((a, b) => {
-      return sortNewest ? b.id - a.id : a.id - b.id;
-    });
+    if (sortNewest) {
+      return subset;
+    }
 
-    return sorted;
+    return [...subset].reverse();
   }, [projects, activeCategory, sortNewest]);
 
   return (
@@ -49,10 +50,10 @@ export default function Projects({ projects }: ProjectsProps) {
               Projects
             </p>
             <h2 className="section-title mt-2">From Submarines to AI Products</h2>
-            <p className="section-subtitle">
+            {/* <p className="section-subtitle">
               Each project bridges physical systems with intuitive web
               experiences and AI copilots.
-            </p>
+            </p> */}
           </div>
           <div className="flex flex-wrap gap-2">
             <Button
@@ -60,12 +61,12 @@ export default function Projects({ projects }: ProjectsProps) {
               className="border-white/20 text-white"
               onClick={() => setSortNewest((prev) => !prev)}
             >
-              {sortNewest ? 'Newest → Oldest' : 'Oldest → Newest'}
+              {sortNewest ? 'Oldest → Newest' : 'Newest → Oldest'}
             </Button>
           </div>
         </header>
 
-        <div className="mb-8 flex flex-wrap gap-3">
+        {/* <div className="mb-8 flex flex-wrap gap-3">
           {categories.map((category) => (
             <button
               key={category}
@@ -80,7 +81,7 @@ export default function Projects({ projects }: ProjectsProps) {
               {category}
             </button>
           ))}
-        </div>
+        </div> */}
 
         <motion.div
           className="grid gap-6 md:grid-cols-2 xl:grid-cols-3"

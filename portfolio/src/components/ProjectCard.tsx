@@ -18,7 +18,7 @@ interface ProjectCardProps {
 export default function ProjectCard({ project }: ProjectCardProps) {
   const [expanded, setExpanded] = useState(false);
 
-  const hasAward = Boolean(project.award);
+  // const hasAward = Boolean(project.award);
 
   return (
     <motion.div variants={scaleIn} className="h-full">
@@ -32,14 +32,14 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             className="object-cover"
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
           />
-          <div className="absolute inset-0 flex items-end justify-between p-4">
+          {/* <div className="absolute inset-0 flex items-end justify-between p-4">
             <Badge variant="accent">{project.category}</Badge>
             {hasAward ? (
               <Badge className="bg-amber-500/80 text-white">
                 {project.award}
               </Badge>
             ) : null}
-          </div>
+          </div> */}
         </div>
         <CardHeader className="flex-1">
           <CardTitle className="text-2xl">{project.title}</CardTitle>
