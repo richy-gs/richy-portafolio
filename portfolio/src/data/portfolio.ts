@@ -1,6 +1,7 @@
 export const personalInfo = {
   name: 'Jesus Guerrero',
   title: 'Robotics Engineer | Full-Stack Developer',
+  photo: '/images/profile/jesus-guerrero.jpg',
   phone: '+52 899 467 8277',
   email: 'jesusgr2405@gmail.com',
   location: 'Monterrey, NL, Mexico',
@@ -8,7 +9,7 @@ export const personalInfo = {
     'Robotics Engineer and Full-Stack Developer passionate about building intelligent systems. Currently a student at Tecnológico de Monterrey pursuing a degree in Robotics and Digital Systems Engineering.',
   linkedin: 'https://www.linkedin.com/in/jesus-guerreros/',
   github: 'https://github.com/richy-gs',
-  portfolio: 'https://richy-gs.dev',
+  portfolio: 'https://richy-portafolio.vercel.app/',
 };
 
 export const education = [
@@ -63,7 +64,7 @@ export const experiences = [
     ],
     technologies: ['Drone Systems', 'Firmware', 'Team Leadership', 'Hardware Integration'],
     links: {
-      website: 'https://direct.me/vanttec',
+      website: 'https://vanttec.com/',
       github: 'https://github.com/vanttec',
     },
   },
@@ -76,7 +77,7 @@ export const projects = [
     description:
       'Expense-splitting web app that calculates optimal debt settlements using smart algorithms. Includes receipt OCR for automatic expense extraction.',
     category: 'Web Development',
-    award: '2nd Place, Capital One Fintech Challenge at HackMTY 2025',
+    award: '2nd Place, HackMTY 2025',
     awardDate: 'October 2025',
     image: '/images/projects/split-it.png',
     tags: ['React', 'Gemini API', 'TypeScript', 'OCR'],
